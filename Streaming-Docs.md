@@ -3,7 +3,9 @@ Specify a `sensor_network` and lists of `nodes`, `features_of_interest`, and/or 
 Any invalid parameters and other errors will be emitted as `internal_error` events. If all parameters are valid and no errors occur, the client will begin receiving `data` events from the socket.
 
 **Sample Node.js Client**
+
 Using socket.io-client library: http://socket.io/docs/
+
 ```javascript
 var socket = require('socket.io-client')('http://localhost:8081?sensor_network=ArrayOfThings&' +
     'features_of_interest=temperature&' +
@@ -19,7 +21,9 @@ socket.on('internal_error', function (err) {
 ```
 
 **Sample Python Client**
-Uses socketIO-client library: https://pypi.python.org/pypi/socketIO-client
+
+Using socketIO-client library: https://pypi.python.org/pypi/socketIO-client
+
 ```python
 import json
 from socketIO_client import SocketIO
