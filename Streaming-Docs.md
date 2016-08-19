@@ -1,6 +1,8 @@
-Specify a `sensor_network` and lists of `nodes`, `features_of_interest`, and/or `sensors`. If no parameters are specified, the default is to stream all data from ArrayOfThings.
+Users can specify a `sensor_network` and lists of `nodes`, `features_of_interest`, and/or `sensors`. If no parameters are specified, the default is to stream all data from ArrayOfThings.
 
 Any invalid parameters and other errors will be emitted as `internal_error` events. If all parameters are valid and no errors occur, the client will begin receiving `data` events from the socket.
+
+The example code below starts a socket client that will print `internal_error`s and all temperature `data` from the _HTU21D_ sensor on nodes _00A_ and _00B_
 
 **Sample Node.js Client**
 
