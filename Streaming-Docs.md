@@ -6,7 +6,7 @@ The example code below starts a socket client that will print `internal_error`s 
 
 **Sample Node.js Client**
 
-Using socket.io-client library: http://socket.io/docs/
+Using the socket.io-client module: http://socket.io/docs/
 
 ```javascript
 var socket = require('socket.io-client')('http://streaming.plenar.io?sensor_network=ArrayOfThings&' +
@@ -24,7 +24,7 @@ socket.on('internal_error', function (err) {
 
 **Sample Python Client**
 
-Using socketIO-client library: https://pypi.python.org/pypi/socketIO-client
+Using the socketIO-client package: https://pypi.python.org/pypi/socketIO-client
 
 ```python
 import json
