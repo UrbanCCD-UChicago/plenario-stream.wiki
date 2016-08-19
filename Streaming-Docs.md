@@ -9,7 +9,7 @@ The example code below starts a socket client that will print `internal_error`s 
 Using socket.io-client library: http://socket.io/docs/
 
 ```javascript
-var socket = require('socket.io-client')('http://localhost:8081?sensor_network=ArrayOfThings&' +
+var socket = require('socket.io-client')('http://streaming.plenar.io?sensor_network=ArrayOfThings&' +
     'features_of_interest=temperature&' +
     'nodes=00A,00B&' +
     'sensors=HTU21D');
@@ -30,7 +30,7 @@ Using socketIO-client library: https://pypi.python.org/pypi/socketIO-client
 import json
 from socketIO_client import SocketIO
 
-socketIO = SocketIO("localhost", 8081, params={
+socketIO = SocketIO("streaming.plenar.io", params={
     'sensor_network': 'ArrayOfThings',
     'features_of_interest': 'temperature',
     'sensors': ['HTU21D'],
