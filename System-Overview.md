@@ -5,7 +5,7 @@ This document will outline Plenario's entire sensor network system, from data re
 
 **Storing Metadata:**
 
-In order for Plenario to process and store data correctly, it needs metadata regarding the sensor network as a whole, as well as its nodes, sensors, and features of interest. This metadata is added through Plenario's Apiary admin page, which interfaces with Postgres. Our metadata model was largely informed by the OGC's SensorThings API (https://en.wikipedia.org/wiki/SensorThings_API)
+In order for Plenario to process and store data correctly, it needs metadata regarding the sensor network as a whole, as well as its nodes, sensors, and features of interest. This metadata is added through Plenario's Apiary admin page, which interfaces with Postgres. Our metadata model was largely informed by the OGC's [SensorThings API](https://en.wikipedia.org/wiki/SensorThings_API)
 
 The sensor network is the top-level unit, representing a collection of nodes managed by the same organization. The following table is an example of sensor network metadata stored in Postgres.
 
@@ -66,7 +66,7 @@ Additionally, Plenario holds a simple table that describes which nodes contain w
 
 Once the necessary metadata exists in Postgres, Plenario can correctly stream and store sensor data.
 
-Plenario stores sensor data in AWS Redshift, a PostgreSQL-based relational database, maintaining separate tables for each feature of interest. This allows values measuring the same physical property that were received from different sensors to be quickly queried. 
+Plenario stores sensor data in [AWS Redshift](https://aws.amazon.com/documentation/redshift/), a PostgreSQL-based relational database, maintaining separate tables for each feature of interest. This allows values measuring the same physical property that were received from different sensors to be quickly queried. 
 
 The `node_config` column is a reference to a JSON document detailing all necessary information about the node's hardware and software.
 
@@ -91,7 +91,7 @@ _Magentic Field:_
 
 **Inputing Data:**
 
-In order to provide data to Plenario, the Beehive (or, in the future, other sensor network servers) will send data to an AWS Kinesis stream as a stringified JSON document in the following format:
+In order to provide data to Plenario, the Beehive (or, in the future, other sensor network servers) will send data to an [AWS Kinesis](https://aws.amazon.com/documentation/kinesis/) stream as a stringified JSON document in the following format:
 ```javascript
 { "node_id": "00A",
   "node_config": "011ab78",
