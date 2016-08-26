@@ -1,1 +1,1 @@
-[[images/system_diagram.png]]
+![diagram](images/system_diagram.png)
