@@ -1,1 +1,1 @@
-![](https://github.com/UrbanCCD-UChicago/plenario-stream/blob/master/system_diagram.pdf)
+[[blob/master/system_diagram.pdf]]
