@@ -1,1 +1,1 @@
-![diagram](images/system_diagram.png)
+![diagram](wiki/images/system_diagram.png)
