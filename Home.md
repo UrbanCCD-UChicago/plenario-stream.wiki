@@ -1,1 +1,1 @@
-Welcome to the plenario-stream wiki!
+[[images/system_diagram.pdf]]
