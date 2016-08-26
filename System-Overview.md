@@ -109,7 +109,7 @@ This string is then read from the stream and parsed by the mapper, which splits 
  HTU21D | {"Temp": "temperature.temperature",        | {"datasheet": "http://www.mcs.anl.gov/HTU21D.pdf",
         |  "Humidity": "relativeHumidity.humidity"}  |  ... }
 ```
-In addition, the mapper uses this mapping to format the incoming values into data packaged by feature of interest. This format is then emitted to clients in near real time through socket.io
+In addition, the mapper uses this mapping to format the incoming values into data packaged by feature of interest. This format is then emitted to clients in near real time through [socket.io](http://socket.io/docs/)
 ```javascript
 { "node_id": "00A",
   "node_config": "011ab78",
