@@ -85,7 +85,7 @@ _magenticField:_
 ---------+----------------------------+-------------+--------+-------+-------+-------
  010     | 2016-08-25 21:44:56.455135 | 26a         | TMP112 | 27.26 | 92.17 |  8.26
  006     | 2016-08-25 21:44:56.569562 | 00t         | TMP112 | 39.80 | 83.72 | 55.62
- 00C     | 2016-08-25 21:44:57.569709 | 21a         | TMP112 | 98.16 |  8.98 | 76.12
+ 00C     | 2016-08-25 21:44:57.569709 | 22a         | TMP112 | 98.16 |  8.98 | 76.12
  017     | 2016-08-25 21:44:57.788473 | dj9         | TMP112 | 37.26 | 27.25 | 11.90
 ```
 
@@ -110,6 +110,7 @@ This string is then read from the stream and parsed by the mapper, which splits 
         |  "Humidity": "relativeHumidity.humidity"}  |  ... }
 ```
 The following rows are thus added to the appropriate feature of interest tables in Redshift.
+
 _temperature:_
 ```sql
  node_id |          datetime          | node_config | sensor | temperature
