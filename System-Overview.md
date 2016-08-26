@@ -124,5 +124,5 @@ In addition, the mapper uses this mapping to format the incoming values into dat
   "sensor": "HTU21D",
   "feature_of_interest": "relativeHumidity",
   "results": {     
-      "humidity": 37.90} }
+      "humidity": 27.48} }
 ```
