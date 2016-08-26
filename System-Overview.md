@@ -53,7 +53,7 @@ _Sensors:_
  TMP112 | {"Temperature": "temperature.temperature"} | {"datasheet": "http://www.mcs.anl.gov/tmp112.pdf",
         |                                            |  ... }
 ```
-Additionally, Plenario holds a table that simply describes which nodes contain which sensors.
+Additionally, Plenario holds a simple table that describes which nodes contain which sensors.
 ```sql
  node | sensor
 ------+-------
@@ -66,10 +66,9 @@ Additionally, Plenario holds a table that simply describes which nodes contain w
 
 Once the necessary metadata exists in Postgres, Plenario can correctly stream and store sensor data.
 
-Plenario stores sensor values in AWS Redshift, a PostgreSQL-based relational database, maintaining separate tables for each feature of interest. This allows values measuring the same physical property that were received from various sensors to be quickly queried. 
+Plenario stores sensor data in AWS Redshift, a PostgreSQL-based relational database, maintaining separate tables for each feature of interest. This allows values measuring the same physical property that were received from different sensors to be quickly queried. 
 
-The `node_config` column 
-
+The `node_config` column is a reference to a JSON document detailing all necessary information about the node's hardware and software.
 
 _Temperature:_
 ```sql
