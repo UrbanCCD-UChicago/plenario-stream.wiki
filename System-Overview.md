@@ -109,7 +109,7 @@ This string is then read from the stream and parsed by the mapper, which splits 
  HTU21D | {"Temp": "temperature.temperature",        | {"datasheet": "http://www.mcs.anl.gov/HTU21D.pdf",
         |  "Humidity": "relativeHumidity.humidity"}  |  ... }
 ```
-In addition, the mapper uses this mapping to format the incoming values into data packaged by feature of interest. This format is then emitted to clients in near real time through [socket.io](http://socket.io/docs/)
+In addition, the mapper uses this mapping to format the incoming values into data packaged by feature of interest. This format is then emitted to clients in near real time through [socket.io](http://socket.io/docs/). See the [Streaming Docs](https://github.com/UrbanCCD-UChicago/plenario-stream/wiki/Streaming-Docs) for more info.
 ```javascript
 { "node_id": "00A",
   "node_config": "011ab78",
@@ -125,54 +125,4 @@ In addition, the mapper uses this mapping to format the incoming values into dat
   "feature_of_interest": "relativeHumidity",
   "results": {     
       "humidity": 37.90} }
-```
-
-**Streaming:**
-
-If a user specifies lists of `nodes`, `features_of_interest`, and/or `sensors`, they will only be streamed data that satisfies these parameters. If no parameters are specified, the default is to stream all data from ArrayOfThings.
-
-Any invalid parameters and other errors will be emitted as `internal_error` events. If all parameters are valid and no errors occur, the client will begin receiving `data` events from the socket.
-
-The example code below starts a socket client that will print any `internal_error` and all temperature `data` from the HTU21D sensor on nodes 00A and 00B
-
-_Sample Node.js Client_
-
-Using the [socket.io-client](http://socket.io/docs/) module 
-
-```javascript
-var socket = require('socket.io-client')('http://streaming.plenar.io?' +
-    'features_of_interest=temperature&' +
-    'nodes=00A,00B&' +
-    'sensors=HTU21D');
-
-socket.on('data', function (data) {
-    console.log(data);
-});
-socket.on('internal_error', function (err) {
-    console.log(err);
-});
-```
-
-_Sample Python Client_
-
-Using the [socketIO-client](https://pypi.python.org/pypi/socketIO-client) package
-
-```python
-import json
-from socketIO_client import SocketIO
-
-socketIO = SocketIO("streaming.plenar.io", params={
-    'features_of_interest': 'temperature',
-    'sensors': ['HTU21D'],
-    'nodes': ['00A', '00B']})
-
-def on_data(data):
-    print json.dumps(data)
-
-def on_error(err):
-    print json.dumps(err)
-
-socketIO.on('data', on_data)
-socketIO.on('internal_error', on_error)
-socketIO.wait()
 ```
