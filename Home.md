@@ -1,1 +1,1 @@
-![text](wiki/images/system_diagram.png)
+[[https://raw.github.com/UrbanCCD-UChicago/plenario-stream/blob/master/system_diagram.pdf]]
