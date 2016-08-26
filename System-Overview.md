@@ -56,7 +56,30 @@ _Sensors:_
 
 
 **Data:**
+
 Once the necessary metadata exists in postgres, Plenario can correctly stream and store sensor data.
+
+Plenario stores sensor values in AWS Redshift, a postgres-based relational database, maintaining separate tables for each feature of interest. This allows values measuring same physical property that were received from various sensors to be quickly queried. 
+
+
+_Temperature:_
+```sql
+ node_id |          datetime          | node_config | sensor | temperature
+---------+----------------------------+-------------+--------+-------------
+ 00A     | 2016-08-25 21:44:56.455135 | 23f         | TMP112 | 61.73
+ 00B     | 2016-08-25 21:44:56.569562 | 21a         | TMP112 | 72.62
+ 01D     | 2016-08-25 21:44:57.569709 | 03q         | TMP112 | 87.95
+ 02B     | 2016-08-25 21:44:57.788473 | bb9         | TMP112 | 72.77
+```
+_Magentic Field:_
+```sql
+ node_id |          datetime          | node_config | sensor |   x   |   y   |   z   
+---------+----------------------------+-------------+--------+-------+-------+-------
+ 010     | 2016-08-25 21:44:56.455135 | 26a         | TMP112 | 27.26 | 92.17 |  8.26
+ 006     | 2016-08-25 21:44:56.569562 | 00t         | TMP112 | 39.80 | 83.72 | 55.62
+ 00C     | 2016-08-25 21:44:57.569709 | 21a         | TMP112 | 98.16 |  8.98 | 76.12
+ 017     | 2016-08-25 21:44:57.788473 | dj9         | TMP112 | 37.26 | 27.25 | 11.90
+```
 
 The Beehive (or, in the future, other sensor network servers) will send data to an AWS Kinesis stream as a stringified JSON document in the following format:
 ```javascript
@@ -68,6 +91,7 @@ The Beehive (or, in the future, other sensor network servers) will send data to 
       "temperature": 37.90,
       "humidity": 27.48} }
 ```
+
 
 
 
