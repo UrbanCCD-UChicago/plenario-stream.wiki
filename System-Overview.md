@@ -44,7 +44,7 @@ _Features of Interest:_
                 |  {"name": "y", "type": "DOUBLE PRECISION", "unit": "gauss"},
                 |  {"name": "z", "type": "DOUBLE PRECISION", "unit": "gauss"}]
 ```
-Each node may contain many sensors. In order to map the data Plenario receives from a sensor to the correct broadly queriable property, the `observed_properties` column in Postgres contains a JSON document where each key is the key received from the sensor data, and the corresponding value is a specific property of a feature of interest, notated `feature_of_interest`.`observed_property`
+Each node may contain many sensors. In order to map the data Plenario receives from a sensor to the correct property, the `observed_properties` column in Postgres contains a JSON document where each key is the key received from the sensor data, and the corresponding value is a specific property of a feature of interest, notated `feature_of_interest`.`observed_property`
 
 _Sensors:_
 ```sql
@@ -66,7 +66,7 @@ Additionally, Plenario holds a simple table that describes which nodes contain w
 
 Once the necessary metadata exists in Postgres, Plenario can correctly stream and store sensor data.
 
-Plenario stores sensor data in [AWS Redshift](https://aws.amazon.com/documentation/redshift/), a PostgreSQL-based relational database, maintaining separate tables for each feature of interest. This allows values measuring the same physical property that were received from different sensors to be quickly queried. 
+Plenario stores sensor data in [AWS Redshift](https://aws.amazon.com/documentation/redshift/), a PostgreSQL-based relational database, maintaining separate tables for each feature of interest. This allows values from different sensors that measure the same physical property to be quickly queried. 
 
 The `node_config` column is a reference to a JSON document detailing all necessary information about the node's hardware and software.
 
