@@ -19,11 +19,11 @@ In order for Plenario to process and store data correctly, it needs metadata reg
 ```
 **Nodes:**
 ```sql
- id  | sensor_network |                      location                      |              info
------+----------------+----------------------------------------------------+-------------------------------
- 00A | ArrayOfThings  | 0101000020E610000055C1A8A44EE855400E4FAF9465F04440 | {"dateDeployed": "2016-08-25",
-                                                                           |  "notes": "hit by car 2016-08-26"
-                                                                           |  ... }
+ id  | sensor_network |               location              |              info
+-----+----------------+-------------------------------------+-------------------------------
+ 00A | ArrayOfThings  | 0101000020E610000055C1A8A44EE855400 | {"dateDeployed": "2016-08-25",
+                                                            |  "notes": "hit by car 2016-08-26"
+                                                            |  ... }
 ```
 
 
