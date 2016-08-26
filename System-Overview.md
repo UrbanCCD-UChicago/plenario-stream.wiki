@@ -124,7 +124,7 @@ _relativeHumidity:_
 ```
 This data is then available to be queried by Plenario's query API
 
-In addition, the mapper uses this mapping to format the incoming values into data packaged by feature of interest. This format is then emitted to clients in near real time through Plenario's streaming API with [socket.io](http://socket.io/docs/). See the [Streaming API Docs](https://github.com/UrbanCCD-UChicago/plenario-stream/wiki/Streaming-Docs) for more info.
+In addition, the mapper uses this mapping to format the incoming values into data packaged by feature of interest. This format is then emitted to clients in near real time through Plenario's streaming API with [socket.io](http://socket.io/docs/). See the [Streaming API Docs](https://github.com/UrbanCCD-UChicago/plenario-stream/wiki/Streaming-API-Docs) for more info.
 ```javascript
 { "node_id": "00A",
   "node_config": "011",
