@@ -52,14 +52,22 @@ _Sensors:_
  TMP112 | {"Temperature": "temperature.temperature"} | {"datasheet": "http://www.mcs.anl.gov/tmp112.pdf",
         |                                            |  ... }
 ```
-
-
+Additionally, Plenario holds a table that simply describes which nodes contain which sensors.
+```sql
+ node | sensor
+------+-------
+ 00A  | TMP112
+ 00A  | HTU21D
+ 00B  | TMP112
+```
 
 **Data:**
 
 Once the necessary metadata exists in postgres, Plenario can correctly stream and store sensor data.
 
-Plenario stores sensor values in AWS Redshift, a postgres-based relational database, maintaining separate tables for each feature of interest. This allows values measuring same physical property that were received from various sensors to be quickly queried. 
+Plenario stores sensor values in AWS Redshift, a postgres-based relational database, maintaining separate tables for each feature of interest. This allows values measuring the same physical property that were received from various sensors to be quickly queried. 
+
+The `node_config` column 
 
 
 _Temperature:_
@@ -81,7 +89,7 @@ _Magentic Field:_
  017     | 2016-08-25 21:44:57.788473 | dj9         | TMP112 | 37.26 | 27.25 | 11.90
 ```
 
-The Beehive (or, in the future, other sensor network servers) will send data to an AWS Kinesis stream as a stringified JSON document in the following format:
+In orer to provide Plenario data, the Beehive (or, in the future, other sensor network servers) will send data to an AWS Kinesis stream as a stringified JSON document in the following format:
 ```javascript
 { "node_id": "00A",
   "node_config": "011ab78",
