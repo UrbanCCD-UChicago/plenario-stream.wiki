@@ -70,7 +70,7 @@ Plenario stores sensor data in [AWS Redshift](https://aws.amazon.com/documentati
 
 The `node_config` column is a reference to a JSON document detailing all necessary information about the node's hardware and software.
 
-_Temperature:_
+_temperature:_
 ```sql
  node_id |          datetime          | node_config | sensor | temperature
 ---------+----------------------------+-------------+--------+-------------
@@ -79,7 +79,7 @@ _Temperature:_
  01D     | 2016-08-25 21:44:57.569709 | 03q         | TMP112 | 87.95
  02B     | 2016-08-25 21:44:57.788473 | bb9         | TMP112 | 72.77
 ```
-_Magentic Field:_
+_magenticField:_
 ```sql
  node_id |          datetime          | node_config | sensor |   x   |   y   |   z   
 ---------+----------------------------+-------------+--------+-------+-------+-------
@@ -89,12 +89,12 @@ _Magentic Field:_
  017     | 2016-08-25 21:44:57.788473 | dj9         | TMP112 | 37.26 | 27.25 | 11.90
 ```
 
-**Inputing Data:**
+**Data Input and Output:**
 
 In order to provide data to Plenario, the Beehive (or, in the future, other sensor network servers) will send data to an [AWS Kinesis](https://aws.amazon.com/documentation/kinesis/) stream as a stringified JSON document in the following format:
 ```javascript
 { "node_id": "00A",
-  "node_config": "011ab78",
+  "node_config": "011",
   "datetime": "2016-08-05T00:00:08.246000",
   "sensor": "HTU21D",
   "data": {     
@@ -109,17 +109,32 @@ This string is then read from the stream and parsed by the mapper, which splits 
  HTU21D | {"Temp": "temperature.temperature",        | {"datasheet": "http://www.mcs.anl.gov/HTU21D.pdf",
         |  "Humidity": "relativeHumidity.humidity"}  |  ... }
 ```
-In addition, the mapper uses this mapping to format the incoming values into data packaged by feature of interest. This format is then emitted to clients in near real time through [socket.io](http://socket.io/docs/). See the [Streaming Docs](https://github.com/UrbanCCD-UChicago/plenario-stream/wiki/Streaming-Docs) for more info.
+The following rows are thus added to the appropriate feature of interest tables in Redshift.
+_temperature:_
+```sql
+ node_id |          datetime          | node_config | sensor | temperature
+---------+----------------------------+-------------+--------+-------------
+ 00A     | 2016-08-05 00:00:08.246000 | 011         | HTU21D | 37.90
+```
+_relativeHumidity:_
+```sql
+ node_id |          datetime          | node_config | sensor | humidity
+---------+----------------------------+-------------+--------+----------
+ 00A     | 2016-08-05 00:00:08.246000 | 011         | HTU21D | 27.48
+```
+This data is then available to be queried by Plenario's query API
+
+In addition, the mapper uses this mapping to format the incoming values into data packaged by feature of interest. This format is then emitted to clients in near real time through Plenario's streaming API with [socket.io](http://socket.io/docs/). See the [Streaming API Docs](https://github.com/UrbanCCD-UChicago/plenario-stream/wiki/Streaming-Docs) for more info.
 ```javascript
 { "node_id": "00A",
-  "node_config": "011ab78",
+  "node_config": "011",
   "datetime": "2016-08-05T00:00:08.246000",
   "sensor": "HTU21D",
   "feature_of_interest": "temperature",
   "results": {     
       "temperature": 37.90} },
 { "node_id": "00A",
-  "node_config": "011ab78",
+  "node_config": "011",
   "datetime": "2016-08-05T00:00:08.246000",
   "sensor": "HTU21D",
   "feature_of_interest": "relativeHumidity",
