@@ -9,14 +9,23 @@ In order for Plenario to process and store data correctly, it needs metadata reg
 
 **Sensor Networks:**
 ```sql
-     name      |     info
----------------+---------------
+     name      |           info
+---------------+---------------------------
  ArrayOfThings | {"name": "ArrayOfThings",
                |  "maintainerEmail": "data.engineer@uchicago.edu",
                |  "description": "Brief description of this sensor network.",
                |  "infoLink": "https://arrayofthings.github.io/developers",
                |  ... } 
 ```
+**Nodes:**
+```sql
+ id  | sensor_network |                      location                      |              info
+-----+----------------+----------------------------------------------------+-------------------------------
+ 00A | ArrayOfThings  | 0101000020E610000055C1A8A44EE855400E4FAF9465F04440 | {"dateDeployed": "2016-08-25",
+                                                                           |  "notes": "hit by car 2016-08-26"
+                                                                           |  ... }
+```
+
 
 
 
