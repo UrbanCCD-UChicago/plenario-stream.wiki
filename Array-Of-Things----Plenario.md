@@ -1,1 +1,0 @@
-[[blob/master/system_diagram.pdf]]
