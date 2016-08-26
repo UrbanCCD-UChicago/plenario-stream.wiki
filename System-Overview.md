@@ -5,7 +5,7 @@ This document will outline Plenario's entire sensor network system, from data re
 
 **Metadata:**
 
-In order for Plenario to process and store data correctly, it needs metadata regarding the sensor network as a whole, as well as its nodes, sensors, and features of interest. 
+In order for Plenario to process and store data correctly, it needs metadata regarding the sensor network as a whole, as well as its nodes, sensors, and features of interest. This metadata is added through the Apiary admin page, which interfaces with postgres.
 
 The network is the top-level unit, representing a collection of nodes managed by the same organization. The following table is an example of sensor network metadata stored in postgres.
 
