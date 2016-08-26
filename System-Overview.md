@@ -5,7 +5,7 @@ This document will outline Plenario's entire sensor network system, from data re
 
 **Metadata:**
 
-In order for Plenario to process and store data correctly, it needs metadata regarding the sensor network as a whole, as well as its nodes, sensors, and features of interest. The network is the top-level unit, representing a collection of nodes managed by the same organization. Each node may contain many sensors. Features of interest are the features of the physical world that sensors measure. These features of interest apply to all nodes and sensors within the network. That allows the network maintainer to enable queries against heterogeneous sensors that are measuring the same physical thing. Let's say one feature is temperature. Even if some nodes have temperature sensor A and some have temperature sensor B, the network maintainer can say these both apply to the temperature feature as long as they both fulfill that feature's requirements. That is, they report in the correct units with the correct precision. Plenario maintains the following metadata tables in postgres:
+In order for Plenario to process and store data correctly, it needs metadata regarding the sensor network as a whole, as well as its nodes, sensors, and features of interest. The network is the top-level unit, representing a collection of nodes managed by the same organization.
 
 **Sensor Networks:**
 ```sql
@@ -17,6 +17,7 @@ In order for Plenario to process and store data correctly, it needs metadata reg
                |  "infoLink": "https://arrayofthings.github.io/developers",
                |  ... } 
 ```
+A node is a collection of sensors with the same location.
 **Nodes:**
 ```sql
  id  | sensor_network |               location              |              info
@@ -25,6 +26,15 @@ In order for Plenario to process and store data correctly, it needs metadata reg
      |                |                                     |  "notes": "hit by car 2016-08-26"
      |                |                                     |  ... }
 ```
+Each node may contain many sensors.
+**Sensors:**
+```sql
+  name  |            observed_properties             | info
+--------+--------------------------------------------+------
+ TMP112 | {"Temperature": "temperature.temperature"} | {"datasheet": "http://www.mcs.anl.gov/tmp112.pdf",
+        |                                            |  ... }
+```
+Features of interest are the features of the physical world that sensors measure. These features of interest apply to all nodes and sensors within the network. That allows the network maintainer to enable queries against heterogeneous sensors that are measuring the same physical thing. Let's say one feature is temperature. Even if some nodes have temperature sensor A and some have temperature sensor B, the network maintainer can say these both apply to the temperature feature as long as they both fulfill that feature's requirements. That is, they report in the correct units.
 **Features of Interest:**
 ```sql
       name      |                  observed_properties
@@ -34,12 +44,7 @@ In order for Plenario to process and store data correctly, it needs metadata reg
                 |  {"name": "y", "type": "DOUBLE PRECISION"},
                 |  {"name": "z", "type": "DOUBLE PRECISION"}]
 ```
-**Sensors:**
-```sql
-  name  |            observed_properties             | info
---------+--------------------------------------------+------
- TMP112 | {"Temperature": "temperature.temperature"} | {}
-```
+
 
 
 **Receiving Data:**
