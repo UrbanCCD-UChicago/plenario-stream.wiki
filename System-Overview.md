@@ -29,8 +29,8 @@ _Nodes:_
 Each node may contain many sensors.
 _Sensors:_
 ```sql
-  name  |            observed_properties             | info
---------+--------------------------------------------+------
+  name  |            observed_properties             |                      info
+--------+--------------------------------------------+---------------------------------------------------
  TMP112 | {"Temperature": "temperature.temperature"} | {"datasheet": "http://www.mcs.anl.gov/tmp112.pdf",
         |                                            |  ... }
 ```
