@@ -102,7 +102,7 @@ In order to provide data to Plenario, the Beehive (or, in the future, other sens
       "Humidity": 27.48} }
 ```
 
-This string is then read from the stream and parsed by the mapper, which splits and inserts the data into the correct feature of interest table in Redshift. For the above example data, the mapper would use the following sensor metadata to assign the "Temp" data to the `temperature` property of the `temperature` feature of interest and the "Humidity" data to the `humidity` property of the `relativeHumidity` feature of interest.
+This string is then read from the stream and parsed by the mapper, which splits and inserts the data into the correct feature of interest table in Redshift. For the above example data, the mapper would use the following sensor metadata to assign the `"Temp"` data to the `temperature` property of the `temperature` feature of interest and the `"Humidity"` data to the `humidity` property of the `relativeHumidity` feature of interest.
 ```sql
   name  |            observed_properties             |                      info
 --------+--------------------------------------------+---------------------------------------------------
