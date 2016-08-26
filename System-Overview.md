@@ -7,7 +7,7 @@ This document will outline Plenario's entire sensor network system, from data re
 
 In order for Plenario to process and store data correctly, it needs metadata regarding the sensor network as a whole, as well as its nodes, sensors, and features of interest. The network is the top-level unit, representing a collection of nodes managed by the same organization.
 
-**Sensor Networks:**
+_Sensor Networks:_
 ```sql
      name      |           info
 ---------------+---------------------------
@@ -18,7 +18,7 @@ In order for Plenario to process and store data correctly, it needs metadata reg
                |  ... } 
 ```
 A node is a collection of sensors with the same location.
-**Nodes:**
+_Nodes:_
 ```sql
  id  | sensor_network |               location              |              info
 -----+----------------+-------------------------------------+-------------------------------
@@ -27,7 +27,7 @@ A node is a collection of sensors with the same location.
      |                |                                     |  ... }
 ```
 Each node may contain many sensors.
-**Sensors:**
+_Sensors:_
 ```sql
   name  |            observed_properties             | info
 --------+--------------------------------------------+------
@@ -35,7 +35,7 @@ Each node may contain many sensors.
         |                                            |  ... }
 ```
 Features of interest are the features of the physical world that sensors measure. These features of interest apply to all nodes and sensors within the network. That allows the network maintainer to enable queries against heterogeneous sensors that are measuring the same physical thing. Let's say one feature is temperature. Even if some nodes have temperature sensor A and some have temperature sensor B, the network maintainer can say these both apply to the temperature feature as long as they both fulfill that feature's requirements. That is, they report in the correct units.
-**Features of Interest:**
+_Features of Interest:_
 ```sql
       name      |                  observed_properties
 ----------------+-------------------------------------------------------
