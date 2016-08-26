@@ -31,7 +31,7 @@ _Nodes:_
 ```
 Features of interest are the features of the physical world that sensors measure. These features of interest apply to all nodes and sensors within the network. That allows the network maintainer to enable queries against heterogeneous sensors that are measuring the same physical thing. Let's say one feature is temperature. Even if some nodes have temperature sensor A and some have temperature sensor B, the network maintainer can say these both apply to the temperature feature as long as they both fulfill that feature's requirements. That is, they report in the correct units.
 
-The observed_properties column in postgres contains an array of JSON objects, for which the name and SQL type are required. Additional fields are informational only.
+The `observed_properties` column in postgres contains an array of JSON objects, for which the name and SQL type are required. Additional fields are informational only.
 
 _Features of Interest:_
 ```sql
@@ -43,7 +43,7 @@ _Features of Interest:_
                 |  {"name": "y", "type": "DOUBLE PRECISION", "unit": "gauss"},
                 |  {"name": "z", "type": "DOUBLE PRECISION", "unit": "gauss"}]
 ```
-Each node may contain many sensors. In order to map the data Plenario receives from a sensor to the correct broadly queriable property, the observed_properties column in postgres contains a JSON document where each key is the key received from the sensor data, and the corresponding value is a specific property of a feature of interest, notated feature_of_interest.observed_property
+Each node may contain many sensors. In order to map the data Plenario receives from a sensor to the correct broadly queriable property, the `observed_properties` column in postgres contains a JSON document where each key is the key received from the sensor data, and the corresponding value is a specific property of a feature of interest, notated `feature_of_interest`.`observed_property`
 
 _Sensors:_
 ```sql
@@ -55,7 +55,8 @@ _Sensors:_
 
 
 
-**Receiving Data:**
+**Data:**
+Once the necessary metadata exists in postgres, Plenario can correctly stream and store sensor data.
 
 The Beehive (or, in the future, other sensor network servers) will send data to an AWS Kinesis stream as a stringified JSON document in the following format:
 ```javascript
@@ -67,4 +68,6 @@ The Beehive (or, in the future, other sensor network servers) will send data to 
       "temperature": 37.90,
       "humidity": 27.48} }
 ```
+
+
 
