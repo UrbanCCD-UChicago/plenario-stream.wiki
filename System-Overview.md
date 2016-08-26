@@ -3,7 +3,7 @@
 
 This document will outline Plenario's entire sensor network system, from data reception through processing, databasing, querying, and streaming.
 
-**Metadata:**
+**Storing Metadata:**
 
 In order for Plenario to process and store data correctly, it needs metadata regarding the sensor network as a whole, as well as its nodes, sensors, and features of interest. This metadata is added through Plenario's Apiary admin page, which interfaces with Postgres. Our metadata model was largely informed by the OGC's SensorThings API (https://en.wikipedia.org/wiki/SensorThings_API)
 
@@ -62,7 +62,7 @@ Additionally, Plenario holds a simple table that describes which nodes contain w
  00B  | TMP112
 ```
 
-**Data:**
+**Storing Data:**
 
 Once the necessary metadata exists in Postgres, Plenario can correctly stream and store sensor data.
 
@@ -89,17 +89,26 @@ _Magentic Field:_
  017     | 2016-08-25 21:44:57.788473 | dj9         | TMP112 | 37.26 | 27.25 | 11.90
 ```
 
-In orer to provide Plenario data, the Beehive (or, in the future, other sensor network servers) will send data to an AWS Kinesis stream as a stringified JSON document in the following format:
+**Receiving Data:**
+
+In order to provide data to Plenario, the Beehive (or, in the future, other sensor network servers) will send data to an AWS Kinesis stream as a stringified JSON document in the following format:
 ```javascript
 { "node_id": "00A",
   "node_config": "011ab78",
   "datetime": "2016-08-05T00:00:08.246000",
   "sensor": "HTU21D",
   "data": {     
-      "temperature": 37.90,
-      "humidity": 27.48} }
+      "Temp": 37.90,
+      "Humidity": 27.48} }
 ```
 
+This string is then read from the stream and parsed by the mapper, which splits and inserts the data into the correct feature of interest table in Redshift. For the above example data, the mapper would use the following sensor metadata to assign the "Temp" data to the `temperature` property of the `temperature` feature of interest and the "Humidity" data to the `humidity` property of the `relativeHumidity` feature of interest.
+```sql
+  name  |            observed_properties             |                      info
+--------+--------------------------------------------+---------------------------------------------------
+ HTU21D | {"Temp": "temperature.temperature",        | {"datasheet": "http://www.mcs.anl.gov/HTU21D.pdf",
+        |  "Humidity": "relativeHumidity.humidity"}  |  ... }
+```
 
 
 
