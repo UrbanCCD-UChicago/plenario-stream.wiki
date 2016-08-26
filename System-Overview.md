@@ -5,7 +5,9 @@ This document will outline Plenario's entire sensor network system, from data re
 
 **Metadata:**
 
-In order for Plenario to process and store data correctly, it needs metadata regarding the sensor network as a whole, as well as its nodes, sensors, and features of interest. The network is the top-level unit, representing a collection of nodes managed by the same organization.
+In order for Plenario to process and store data correctly, it needs metadata regarding the sensor network as a whole, as well as its nodes, sensors, and features of interest. 
+
+The network is the top-level unit, representing a collection of nodes managed by the same organization. The following table is an example of sensor network metadata stored in postgres.
 
 _Sensor Networks:_
 ```sql
@@ -17,7 +19,7 @@ _Sensor Networks:_
                |  "infoLink": "https://arrayofthings.github.io/developers",
                |  ... } 
 ```
-A node is a collection of sensors with the same location.
+A node is a collection of sensors with the same location. This table shows how node metadata is stored in postgres, where location is a PostGIS point type.
 
 _Nodes:_
 ```sql
@@ -26,15 +28,6 @@ _Nodes:_
  00A | ArrayOfThings  | 0101000020E610000055C1A8A44EE855400 | {"dateDeployed": "2016-08-25",
      |                |                                     |  "notes": "hit by car 2016-08-26"
      |                |                                     |  ... }
-```
-Each node may contain many sensors.
-
-_Sensors:_
-```sql
-  name  |            observed_properties             |                      info
---------+--------------------------------------------+---------------------------------------------------
- TMP112 | {"Temperature": "temperature.temperature"} | {"datasheet": "http://www.mcs.anl.gov/tmp112.pdf",
-        |                                            |  ... }
 ```
 Features of interest are the features of the physical world that sensors measure. These features of interest apply to all nodes and sensors within the network. That allows the network maintainer to enable queries against heterogeneous sensors that are measuring the same physical thing. Let's say one feature is temperature. Even if some nodes have temperature sensor A and some have temperature sensor B, the network maintainer can say these both apply to the temperature feature as long as they both fulfill that feature's requirements. That is, they report in the correct units.
 
@@ -46,6 +39,15 @@ _Features of Interest:_
  magneticField  | [{"name": "x", "type": "DOUBLE PRECISION"},
                 |  {"name": "y", "type": "DOUBLE PRECISION"},
                 |  {"name": "z", "type": "DOUBLE PRECISION"}]
+```
+Each node may contain many sensors. In order to map the data Plenario receives from a sensor to the correct broadly queriable property, the observed_properties column in postgres contains a JSON document where each key is the key received from the sensor data, and the corresponding value is a specific property of a feature of interest, notated feature_of_interest.observed_property
+
+_Sensors:_
+```sql
+  name  |            observed_properties             |                      info
+--------+--------------------------------------------+---------------------------------------------------
+ TMP112 | {"Temperature": "temperature.temperature"} | {"datasheet": "http://www.mcs.anl.gov/tmp112.pdf",
+        |                                            |  ... }
 ```
 
 
