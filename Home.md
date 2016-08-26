@@ -1,1 +1,1 @@
-[[images/system_diagram.png]]
+[[images/system_diagram.png]
