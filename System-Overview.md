@@ -89,7 +89,7 @@ _Magentic Field:_
  017     | 2016-08-25 21:44:57.788473 | dj9         | TMP112 | 37.26 | 27.25 | 11.90
 ```
 
-**Receiving Data:**
+**Inputing Data:**
 
 In order to provide data to Plenario, the Beehive (or, in the future, other sensor network servers) will send data to an AWS Kinesis stream as a stringified JSON document in the following format:
 ```javascript
