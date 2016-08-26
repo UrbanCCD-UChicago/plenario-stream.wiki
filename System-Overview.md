@@ -1,7 +1,7 @@
 [[https://cloud.githubusercontent.com/assets/19937363/18011829/5cce3778-6b7c-11e6-8416-6def655dabfb.png]]
 **Overview:**
 
-This document will outline Plenario's entire sensor network system, from data reception, through processing, databasing, querying, and streaming.
+This document will outline Plenario's entire sensor network system, from data reception through processing, databasing, querying, and streaming.
 
 **Metadata:**
 
