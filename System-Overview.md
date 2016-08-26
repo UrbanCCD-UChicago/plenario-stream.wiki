@@ -18,6 +18,7 @@ _Sensor Networks:_
                |  ... } 
 ```
 A node is a collection of sensors with the same location.
+
 _Nodes:_
 ```sql
  id  | sensor_network |               location              |              info
@@ -27,6 +28,7 @@ _Nodes:_
      |                |                                     |  ... }
 ```
 Each node may contain many sensors.
+
 _Sensors:_
 ```sql
   name  |            observed_properties             |                      info
@@ -35,6 +37,7 @@ _Sensors:_
         |                                            |  ... }
 ```
 Features of interest are the features of the physical world that sensors measure. These features of interest apply to all nodes and sensors within the network. That allows the network maintainer to enable queries against heterogeneous sensors that are measuring the same physical thing. Let's say one feature is temperature. Even if some nodes have temperature sensor A and some have temperature sensor B, the network maintainer can say these both apply to the temperature feature as long as they both fulfill that feature's requirements. That is, they report in the correct units.
+
 _Features of Interest:_
 ```sql
       name      |                  observed_properties
