@@ -12,7 +12,9 @@ In order for Plenario to process and store data correctly, it needs metadata reg
 **Metadata Model:**
 ![metadatamodel](https://cloud.githubusercontent.com/assets/19937363/18027976/9f12bd50-6c37-11e6-91c7-9ec8b2cef5bb.png)
 
-The sensor network is the top-level unit, representing a collection of nodes managed by the same organization. The following table is an example of sensor network metadata stored in Postgres.
+The sensor network is the top-level unit, representing a collection of nodes managed by the same organization. A node is a collection of sensors with the same location. Each node may contain many sensors. Features of interest are the features of the physical world that sensors measure. These features of interest apply to all nodes and sensors within the network. That allows the network maintainer to enable queries against heterogeneous sensors that are measuring the same physical thing. Let's say one feature is temperature. Even if some nodes have temperature sensor A and some have temperature sensor B, the network maintainer can say these both apply to the temperature feature as long as they both fulfill that feature's requirements. That is, they report in the correct units.
+
+The following table is an example of sensor network metadata stored in Postgres.
 
 _Sensor Networks:_
 ```sql
@@ -24,7 +26,7 @@ _Sensor Networks:_
                |  "infoLink": "https://arrayofthings.github.io/developers",
                |  ... } 
 ```
-A node is a collection of sensors with the same location. This table shows how node metadata is stored in Postgres, where location is a PostGIS point type.
+This table shows how node metadata is stored in Postgres, where location is a PostGIS point type.
 
 _Nodes:_
 ```sql
@@ -35,9 +37,8 @@ _Nodes:_
      |                |                                     |             "unit": "meters"},
      |                |                                     |  ... }
 ```
-Features of interest are the features of the physical world that sensors measure. These features of interest apply to all nodes and sensors within the network. That allows the network maintainer to enable queries against heterogeneous sensors that are measuring the same physical thing. Let's say one feature is temperature. Even if some nodes have temperature sensor A and some have temperature sensor B, the network maintainer can say these both apply to the temperature feature as long as they both fulfill that feature's requirements. That is, they report in the correct units.
 
-The `observed_properties` column in Postgres contains an array of JSON objects, for which the name and SQL type are required. Additional fields are informational only.
+The following features of interest table in Postgres contains an `observed_properties` column that stores an array of JSON objects, for which the name and SQL type are required. Additional fields are informational only.
 
 _Features of Interest:_
 ```sql
@@ -49,7 +50,7 @@ _Features of Interest:_
                 |  {"name": "y", "type": "DOUBLE PRECISION", "unit": "gauss"},
                 |  {"name": "z", "type": "DOUBLE PRECISION", "unit": "gauss"}]
 ```
-Each node may contain many sensors. In order to map the data Plenario receives from a sensor to the correct property, the `observed_properties` column in Postgres contains a JSON document where each key is the key received from the sensor data, and the corresponding value is a specific property of a feature of interest, notated `feature_of_interest`.`observed_property`
+In order to map the data Plenario receives from a sensor to the correct property, the sensor table in Postgres has an `observed_properties` column containing a JSON document where each key is the key received from the sensor data, and the corresponding value is a specific property of a feature of interest, notated `feature_of_interest`.`observed_property`
 
 _Sensors:_
 ```sql
