@@ -23,6 +23,7 @@ Features of interest are the features of the physical world that sensors measure
 A single sensor may report values for multiple properties from multiple features of interest. A sensor may also report only a subset of the observed properties of a feature of interest.
 
 The following table is an example of sensor network metadata stored in Postgres.
+
 _Sensor Networks:_
 ```sql
      name      |           info
@@ -34,6 +35,7 @@ _Sensor Networks:_
                |  ... } 
 ```
 This table shows how node metadata is stored in Postgres, where location is a PostGIS point type.
+
 _Nodes:_
 ```sql
  id  | sensor_network |               location              |              info
@@ -44,6 +46,7 @@ _Nodes:_
      |                |                                     |  ... }
 ```
 The following features of interest table in Postgres contains an `observed_properties` column that stores an array of JSON objects, for which the name and SQL type are required. Additional fields are informational only.
+
 _Features of Interest:_
 ```sql
       name      |                  observed_properties
@@ -55,6 +58,7 @@ _Features of Interest:_
                 |  {"name": "z", "type": "DOUBLE PRECISION", "unit": "gauss"}]
 ```
 In order to map the data Plenario receives from a sensor to the correct property, the sensor table in Postgres has an `observed_properties` column containing a JSON document where each key is the key received from the sensor data, and the corresponding value is a specific property of a feature of interest, notated `feature_of_interest`.`observed_property`
+
 _Sensors:_
 ```sql
   name  |            observed_properties             |                      info
