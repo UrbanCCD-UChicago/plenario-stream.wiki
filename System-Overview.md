@@ -1,6 +1,6 @@
 **Purpose:**
 
-This document will outline Plenario's entire sensor network system, including metadata and data storage, and data input, processing, and output.
+This document will outline Plenario's entire sensor network system, including metadata and data storage, as well as data input, processing, and output.
 
 **System Diagram:**
 ![AoT Pipeline](https://cloud.githubusercontent.com/assets/19937363/18027987/ffd1e210-6c37-11e6-9d2e-3b6d60547ae2.png)
