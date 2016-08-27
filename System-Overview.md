@@ -1,12 +1,15 @@
-![AoT Pipeline](https://cloud.githubusercontent.com/assets/19937363/18027987/ffd1e210-6c37-11e6-9d2e-3b6d60547ae2.png)
 **Purpose:**
 
-This document will outline Plenario's entire sensor network system, from data reception through processing, databasing, querying, and streaming.
+This document will outline Plenario's entire sensor network system, from data reception through processing, storing, querying, and streaming.
+
+**System Diagram:**
+![AoT Pipeline](https://cloud.githubusercontent.com/assets/19937363/18027987/ffd1e210-6c37-11e6-9d2e-3b6d60547ae2.png)
 
 **Storing Metadata:**
 
 In order for Plenario to process and store data correctly, it needs metadata regarding the sensor network as a whole, as well as its nodes, sensors, and features of interest. This metadata is added through Plenario's Apiary admin page, which interfaces with Postgres. Our metadata model was largely informed by the OGC's [SensorThings API](https://en.wikipedia.org/wiki/SensorThings_API)
 
+**Metadata Model:**
 ![metadatamodel](https://cloud.githubusercontent.com/assets/19937363/18027976/9f12bd50-6c37-11e6-91c7-9ec8b2cef5bb.png)
 
 The sensor network is the top-level unit, representing a collection of nodes managed by the same organization. The following table is an example of sensor network metadata stored in Postgres.
