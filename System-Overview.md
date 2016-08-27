@@ -58,8 +58,8 @@ _Sensors:_
  TMP112 | {"Temperature": "temperature.temperature"} | {"datasheet": "http://www.mcs.anl.gov/tmp112.pdf",
         |                                            |  ... }
  UBQ120 | {"Mag X": "magneticField.x",               | {"datasheet": "http://www.mcs.anl.gov/UBQ120.pdf",
-        | {"Mag Y": "magneticField.y",               |  ... }
-        | {"Mag Z": "magneticField.z"}               |
+        |  "Mag Y": "magneticField.y",               |  ... }
+        |  "Mag Z": "magneticField.z"}               |
 ```
 Additionally, Plenario holds a simple table that describes which nodes contain which sensors.
 ```sql
