@@ -1,6 +1,7 @@
 If a user specifies lists of `nodes`, `features_of_interest`, and/or `sensors`, they will only be streamed data that satisfies these parameters. If no parameters are specified, the default is to stream all data from the Array Of Things.
 
-Any invalid parameters and other errors will be emitted as JSON `internal_error` events. If all parameters are valid and no errors occur, the client will begin receiving `data` events from the socket in the format:
+Any invalid parameters and other errors will be emitted as JSON `internal_error` events and no connection will be created. If all parameters are valid and no errors occur, the client will begin receiving `data` events from the socket. The data format is as follows:
+
 ```javascript
 { "node_id": "00A",
   "meta_id": 11,
