@@ -1,6 +1,15 @@
-If a user specifies lists of `nodes`, `features_of_interest`, and/or `sensors`, they will only be streamed data that satisfies these parameters. If no parameters are specified, the default is to stream all data from Array Of Things.
+If a user specifies lists of `nodes`, `features_of_interest`, and/or `sensors`, they will only be streamed data that satisfies these parameters. If no parameters are specified, the default is to stream all data from the Array Of Things.
 
-Any invalid parameters and other errors will be emitted as `internal_error` events. If all parameters are valid and no errors occur, the client will begin receiving `data` events from the socket.
+Any invalid parameters and other errors will be emitted as JSON `internal_error` events. If all parameters are valid and no errors occur, the client will begin receiving `data` events from the socket in the format:
+```javascript
+{ "node_id": "00A",
+  "meta_id": 11,
+  "datetime": "2016-08-05T00:00:08.246000",
+  "sensor": "HTU21D",
+  "feature_of_interest": "temperature",
+  "results": {     
+      "temperature": 37.90} }
+```
 
 The example code below starts a socket client that will print any `internal_error` and all temperature `data` from the HTU21D sensor on nodes 00A and 00B
 
