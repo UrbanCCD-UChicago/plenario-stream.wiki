@@ -84,7 +84,7 @@ Once the necessary metadata exists in Postgres, Plenario can correctly stream an
 
 Plenario stores sensor data in [AWS Redshift](https://aws.amazon.com/documentation/redshift/), a PostgreSQL-based relational database, maintaining separate tables for each feature of interest. This allows values from different sensors that measure the same physical property to be quickly queried. 
 
-The `meat_id` column is a reference to a JSON document detailing all necessary information about the node's hardware, software, and calibration.
+The `meta_id` column is a reference to a JSON document detailing all necessary information about the node's hardware, software, and calibration.
 
 _temperature:_
 ```sql
